@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('ml-identity-showcase-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Identity Studies — Brand &amp; Logo Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%231647ef' d='M0 40V12L12 0V28ZM14 40V12L26 0V28ZM28 40V12L40 0V28Z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f6f4;
+      --panel: #ffffff;
+      --control: #ffffff;
+      --subtle: #e9eae7;
+      --text: #17181b;
+      --muted: #60646b;
+      --line: #dedfdc;
+      --card-line: #eeefed;
+      --blue: #1745dc;
+      --blue-soft: #e8edff;
+      --blue-border: #b9c7f8;
+      --btn-hover: #e8edff;
+      --idx-bg: #f4f4f2;
+      --idx-text: #60646b;
+      --focus-bg: #f6f6f5;
+      --heart-bg: rgba(255, 255, 255, 0.94);
+      --backdrop: rgba(13, 19, 38, 0.62);
+      --shadow: 0 6px 18px rgba(20, 24, 52, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --bg: #101115;
+        --panel: #1c1e25;
+        --control: #252831;
+        --subtle: #1c1e25;
+        --text: #f4f5f8;
+        --muted: #adb3c0;
+        --line: #33363e;
+        --card-line: #2d3039;
+        --blue: #92adff;
+        --blue-soft: #273960;
+        --blue-border: #425e98;
+        --btn-hover: #273960;
+        --idx-bg: #2b2e38;
+        --idx-text: #d5d9e3;
+        --focus-bg: #101115;
+        --heart-bg: #252831;
+        --backdrop: rgba(0, 0, 0, 0.68);
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: #101115;
+      --panel: #1c1e25;
+      --control: #252831;
+      --subtle: #1c1e25;
+      --text: #f4f5f8;
+      --muted: #adb3c0;
+      --line: #33363e;
+      --card-line: #2d3039;
+      --blue: #92adff;
+      --blue-soft: #273960;
+      --blue-border: #425e98;
+      --btn-hover: #273960;
+      --idx-bg: #2b2e38;
+      --idx-text: #d5d9e3;
+      --focus-bg: #101115;
+      --heart-bg: #252831;
+      --backdrop: rgba(0, 0, 0, 0.68);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      accent-color: var(--blue);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select, a {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    a { text-decoration: none; }
+    button, select {
+      border: 0;
+      cursor: pointer;
+      background: none;
+      padding: 0;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #5079f7;
+      outline-offset: 2px;
+    }
+
+    button, select, .btn {
+      font-size: 14px;
+      font-weight: 550;
+    }
+
+    svg { display: block; }
+    button svg, .btn svg { height: 18px; width: 18px; flex: none; }
+
+    .wrap { width: min(1440px, 92%); margin: auto; }
+    .flex, .btn, .row, .brand, .switch, .tools, .tag, .cardfoot, .intro {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .row, .cardfoot, .intro { justify-content: space-between; }
+
+    .top {
+      height: 79px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+    }
+
+    .brand svg { width: 28px; height: 28px; fill: var(--blue); }
+
+    .small, .idx, .badge, .rank, .kicker {
+      font: 500 12px/1.3 "SFMono-Regular", Consolas, monospace;
+    }
+
+    .small, .idx, .kicker { color: var(--muted); }
+    .small {
+      border-left: 1px solid var(--line);
+      padding-left: 14px;
+      margin-left: 5px;
+    }
+
+    .btn, select {
+      justify-content: center;
+      background: var(--control);
+      border: 1px solid var(--line);
+      height: 40px;
+      border-radius: 9px;
+      padding: 0 14px;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn:hover, select:hover, .btn[aria-pressed="true"] {
+      background: var(--btn-hover);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+
+    .primary {
+      background: #1a1b1e;
+      color: #ffffff;
+      border-color: #1a1b1e;
+    }
+
+    .primary:hover {
+      background: #34373f;
+      color: #ffffff;
+      border-color: #34373f;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .primary {
+      background: #e6eaff;
+      color: #111726;
+      border-color: transparent;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .primary:hover {
+      background: #cbd7ff;
+      color: #111726;
+    }
+
+    .intro {
+      padding: 44px 0 30px;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    h1, h2, h3, p, figure { margin: 0; }
+
+    h1 {
+      font-size: clamp(44px, 5vw, 76px);
+      font-weight: 620;
+      letter-spacing: -0.052em;
+      line-height: 1.03;
+    }
+
+    .intro p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-top: 13px;
+      max-width: 72ch;
+    }
+
+    .tools {
+      position: sticky;
+      z-index: 3;
+      top: 0;
+      flex-wrap: wrap;
+      padding: 12px 0 15px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .switch {
+      border-radius: 10px;
+      background: var(--subtle);
+      gap: 2px;
+      padding: 4px;
+      max-width: 100%;
+    }
+
+    .switch button {
+      padding: 0 13px;
+      height: 33px;
+      border-radius: 7px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .switch button:hover { color: var(--text); }
+    .switch button[aria-pressed="true"] {
+      background: var(--control);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .push { margin-left: auto; }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      vertical-align: -2px;
+      border-radius: 50%;
+      margin-right: 6px;
+      border: 1px solid rgba(128, 128, 128, 0.28);
+    }
+
+    /* Brand Families */
+    .family { margin: 34px 0 50px; }
+    .rank, .badge { color: var(--blue); white-space: nowrap; }
+    .rank {
+      align-self: baseline;
+      margin-top: 6px;
+      font-weight: 650;
+    }
+
+    h2 {
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -1.1px;
+    }
+
+    .tag { gap: 14px; flex-wrap: wrap; }
+
+    .reason {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+    }
+
+    .concept-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .concept-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    .concept-box b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .concept-box p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 1101px) {
+      .grid:has(> article:nth-child(3):last-child) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid:has(> article:nth-child(2):last-child) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid:has(> article:nth-child(2):last-child) .art {
+        aspect-ratio: 1.9;
+      }
+    }
+
+    article.card {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    @media (hover: hover) {
+      article.card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      article.card { transition: none; }
+    }
+
+    .open {
+      display: block;
+      width: 100%;
+      text-align: left;
+    }
+
+    .open:focus-visible {
+      outline-offset: -4px;
+      border-radius: 15px;
+    }
+
+    /* Artwork Stage */
+    .art {
+      aspect-ratio: 1.24;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 9%;
+      background: #ffffff;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .art svg { width: 78%; height: 22%; }
+    .art .mark { height: 32%; width: 42%; }
+    .art .solo { height: 52%; width: 82%; }
+    .art .solo-full { height: 78%; width: 84%; }
+    .art .big { height: 68%; width: 68%; }
+    .art img.medal-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform: scale(var(--medal-scale, 1.65));
+      transform-origin: center;
+    }
+    .art .scale-chip {
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .art .test { display: flex; gap: 16px; align-items: center; justify-content: center; }
+    .art .test svg { flex: none; }
+    .art .scale { font: 12px "SFMono-Regular", Consolas, monospace; color: #60646b; }
+
+    .art.night { background: #191c24; color: #ffffff; }
+    .art.reverse { background: #14171f; color: #ffffff; }
+    .art.night .scale, .art.reverse .scale { color: #ced4e3; }
+
+    .art.wild {
+      background: var(--paper, #f6f6f4);
+      padding: 0;
+    }
+
+    .art.wild img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: contain;
+    }
+
+    .cardfoot {
+      padding: 13px 17px 15px;
+      border-top: 1px solid var(--card-line);
+      gap: 6px;
+    }
+
+    .cardfoot b {
+      font-weight: 620;
+      letter-spacing: -0.3px;
+      font-size: 16px;
+    }
+
+    .cardfoot small {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cardfoot svg { color: var(--muted); }
+
+    .labels {
+      position: absolute;
+      left: 14px;
+      top: 13px;
+      display: flex;
+      gap: 6px;
+      pointer-events: none;
+      align-items: center;
+    }
+
+    .idx, .badge {
+      padding: 4px 6px;
+      background: var(--idx-bg);
+      color: var(--idx-text);
+      border-radius: 5px;
+      font-size: 11px;
+    }
+
+    .badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 650;
+    }
+
+    .heart {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--heart-bg);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      width: 33px;
+      height: 33px;
+      display: grid;
+      place-items: center;
+    }
+
+    .heart[aria-pressed="true"] svg,
+    #saved[aria-pressed="true"] svg {
+      fill: #ef4a52;
+      stroke: #cf203b;
+    }
+
+    .heart:hover { color: #d12340; }
+
+    .textlink {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .textlink:hover { text-decoration: underline; }
+
+    #feedback {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 11px 18px;
+      border-radius: 8px;
+      background: #16191f;
+      color: #ffffff;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) #feedback {
+      background: #e6eaff;
+      color: #111726;
+    }
+
+    #feedback:empty { display: none !important; }
+
+    /* Featured Application Spreads */
+    .applications-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 40px 0 18px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .spreads {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 0 0 42px;
+    }
+
+    .spread {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      background: var(--spread-bg, #122dd4);
+      color: #ffffff;
+      align-items: center;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .spread img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1.5;
+      object-fit: cover;
+    }
+
+    .spread > div { padding: 8%; }
+    .spread h2 {
+      font-size: clamp(30px, 3.7vw, 56px);
+      line-height: 1;
+      letter-spacing: -0.055em;
+      margin: 18px 0;
+      color: #ffffff;
+    }
+
+    .spread p {
+      font-size: 16px;
+      margin: 15px 0 25px;
+      max-width: 38ch;
+      color: #eef0ff;
+    }
+
+    .spread .btn {
+      background: #ffffff;
+      color: #141519;
+      border-color: transparent;
+      width: fit-content;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .empty { padding: 60px 12px; text-align: center; }
+
+    /* Modal Dialog */
+    dialog {
+      border: 0;
+      width: min(940px, 94%);
+      padding: 0;
+      max-height: 92dvh;
+      border-radius: 18px;
+      background: var(--panel);
+      color: inherit;
+    }
+
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      background: var(--backdrop);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialogbar {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .dialogbar .btn { padding: 0 9px; height: 36px; }
+    .split { display: grid; grid-template-columns: 1.2fr 1fr; }
+
+    .focus {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--focus-bg);
+      padding: 5%;
+    }
+
+    .focus .art {
+      width: 100%;
+      aspect-ratio: 1.05;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .focus .wild { padding: 0; }
+
+    .info { padding: 30px 26px 34px; min-width: 0; }
+    .info h2 { font-size: 32px; letter-spacing: -1.3px; margin: 8px 0 18px; }
+    .info p { color: var(--muted); margin: 14px 0; }
+    .info .switch { width: fit-content; margin-bottom: 14px; }
+    .info .switch button { font-size: 13px; padding: 0 9px; }
+    .files { margin-top: 22px; flex-wrap: wrap; }
+    .files .btn { font-size: 13px; }
+
+    .appearance { position: relative; display: flex; align-items: center; }
+    .appearance svg { position: absolute; left: 11px; width: 17px; height: 17px; pointer-events: none; }
+    #theme { padding-left: 34px; }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .switch button { font-size: 13px; padding: 0 9px; }
+      .push { margin-left: 0; }
+      .tools { justify-content: space-between; }
+      .split { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 800px) {
+      .small, .reason { display: none; }
+      .tools { position: relative; }
+      .intro { flex-wrap: wrap; padding: 30px 0 14px; }
+      .intro p { font-size: 14px; }
+      .switch { overflow-x: auto; }
+      .grid { gap: 10px; }
+      .spread, .split { grid-template-columns: 1fr; }
+      .focus { padding: 12px; }
+      .focus .art { width: min(100%, 340px); aspect-ratio: 1.25; }
+      .focus .wild { aspect-ratio: 1; }
+      .dialogbar { position: sticky; top: 0; z-index: 4; padding: 12px; }
+      .info { padding: 18px; }
+      .family { margin: 24px 0 32px; }
+      .spread > div { padding: 24px; }
+      .top { height: 66px; }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .swatch { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="row top">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M0 40V12L12 0V28ZM14 40V12L26 0V28ZM28 40V12L40 0V28Z"/>
+        </svg>
+        ML Identity
+        <span class="small">BRAND SHOWCASE</span>
+      </div>
+      <div class="flex">
+        <label class="appearance">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>
+          </svg>
+          <select id="theme" aria-label="Page theme" title="Page theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Identity studies</h1>
+          <p>
+            Six naming directions and 24 brand concepts for an AI/ML olympiad platform — uniting
+            <strong>ML Medal</strong>, <strong>MLTrials</strong>, <strong>FoldRank</strong>, <strong>HiddenSet</strong>, <strong>BlindSplit</strong>, and <strong>MLJudge</strong>.
+          </p>
+        </div>
+        <div class="flex">
+          <button type="button" class="btn" id="saved" aria-pressed="false"></button>
+          <button type="button" class="textlink" id="copy" hidden>Copy shortlist link</button>
+        </div>
+      </div>
+
+      <nav class="tools" aria-label="Gallery controls">
+        <div id="views" class="switch" role="group" aria-label="Artwork view"></div>
+        <div id="tones" class="switch push" role="group" aria-label="Color treatment"></div>
+        <select id="brand" aria-label="Filter by brand">
+          <option value="">All brands (6)</option>
+        </select>
+      </nav>
+
+      <div id="gallery"></div>
+
+      <section id="applications" aria-labelledby="apps-title">
+        <div class="applications-head">
+          <div class="tag">
+            <h2 id="apps-title">Applications in use</h2>
+            <span class="reason">Color identity mockups across all six brand directions</span>
+          </div>
+        </div>
+        <div id="spreads" class="spreads"></div>
+      </section>
+    </main>
+
+    <footer class="row">
+      <span>6 brands · 3 ML Medal SVGs · 15 vector concepts · 6 wildcards · 6 mockups</span>
+      <span>Click any card to inspect full-size artwork, scale tests, and downloads</span>
+    </footer>
+  </div>
+
+  <dialog id="detail" closedby="any" aria-labelledby="title">
+    <div class="dialogbar row">
+      <div class="flex">
+        <button type="button" class="btn" id="prev" aria-label="Previous concept">←</button>
+        <button type="button" class="btn" id="next" aria-label="Next concept">→</button>
+        <span id="position" class="kicker"></span>
+      </div>
+      <button type="button" class="btn" id="close">Close ✕</button>
+    </div>
+    <div id="detailbody" class="split"></div>
+  </dialog>
+
+  <div id="feedback" role="status"></div>
+
+  <script src="./assets/studies-data.js?v=20261219-2"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const { families, items } = window.IDENTITY_DATA;
+
+      const arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg>';
+      const heartSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M20.6 5.5a5.4 5.4 0 0 0-7.6 0l-1 1-1-1a5.4 5.4 0 0 0-7.6 7.6L12 21l8.6-7.9a5.4 5.4 0 0 0 0-7.6Z"/></svg>';
+      const downSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>';
+
+      const choices = {
+        both: 'All',
+        symbol: 'Symbol',
+        wordmark: 'Wordmark',
+        pair: 'Pair',
+        size: 'Sizes',
+        wild: 'Wildcards'
+      };
+
+      const colors = {
+        color: 'Color',
+        night: 'Night',
+        ink: 'Black',
+        reverse: 'Reverse'
+      };
+
+      const swatches = [
+        'conic-gradient(#f65a21,#f5c832,#0bb285,#215af0,#9f48ef,#f65a21)',
+        'linear-gradient(135deg,#ffae67 0 45%,#849dff 45%)',
+        '#16181a',
+        '#ffffff'
+      ];
+
+      const paperByBrand = {
+        'ML Medal': '#1E40D5',
+        FoldRank: '#FCF5E9',
+        HiddenSet: '#ffed00',
+        BlindSplit: '#fbd7da',
+        MLTrials: '#003e22',
+        MLJudge: '#020110'
+      };
+
+      const nightPalette = {
+        '4A60EC':'6278FF','646CF2':'858DFF','4CAEF3':'58C4FF','8EB4F6':'A8CCFF',
+        '0F172A':'F2F5FF','3D3B3A':'F2F5FF','0D0F14':'F2F5FF','111827':'111827',
+        'FFDE59':'FFDE59','5046E5':'7E78FF','11192C':'EEF2FF','2447C7':'6892FF',
+        '1644E9':'7294FF','101E8D':'445FEA','101A40':'F2F5FF','7527CE':'AB7BFF','3A105E':'F7EEFF','AD1B68':'FF73B9',
+        '091D5E':'899CFF','007FC6':'46B9FB','122055':'EEF5FF','007F84':'47E0CC',
+        '5D31D5':'A583FF','00A888':'24D5AC','2B174D':'F6F1FF','00846B':'36DFB3','5634BD':'B396FF',
+        '781938':'DC4872','691639':'FFF0E8','DD3723':'FF7558','008B91':'28CBC4','8328CE':'BA7EFF',
+        '241834':'FFF4FC','E74825':'FF7957','752EBE':'BB86FF','008479':'36D6C4',
+        '1244EC':'668CFF','121C44':'F1F5FF','1447DC':'81A2FF','A21374':'C84CA0','F83F81':'FF729E',
+        '4A0B36':'FFF0F9','BD1267':'FF78B8','008974':'20C5AA','17355A':'83ADF2','0B2D46':'EEF9FF','007968':'3ADFC2',
+        'F23724':'FF4934','C52F1E':'FF7456','431B24':'FFF1EF','0A664F':'21C18F','142E2C':'A0ECDA',
+        '0E3532':'F1FDF8','087A53':'53DA98','922247':'E04E78','DA4C34':'FF765B','9B2B45':'FF85A4','551330':'FFF2F4',
+        '2433B1':'8690FF','00A878':'23DAA8','007965':'0B9B83','191A4C':'F2F4FF','3933C4':'A198FF',
+        '213A83':'799AFF','6B2CAD':'A16CFF','2A205C':'F6F2FF','7426AD':'BF91FF',
+        '2068D5':'68A5FF','00A592':'2CCAB1','007C71':'3EDCCA','095EB6':'83B9FF','0A2B4F':'F1FAFF'
+      };
+
+      const shadeAlpha = ['0.24', '0.48', '0.72', '0.96'];
+      const THEME_KEY = 'ml-identity-showcase-theme';
+      const SHORTLIST_KEY = 'ml-identity-shortlist-v1';
+      let mode = 'both';
+      let tone = 'color';
+      let only = false;
+      let selection = new Set();
+      let visible = [];
+      let current = 0;
+      let detailMode = 'pair';
+      let detailTone = 'color';
+      let feedbackTimer;
+
+      try {
+        selection = new Set(JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]').filter((id) => items.some((x) => x.num === id)));
+      } catch {}
+
+      function readLink() {
+        const ids = new URLSearchParams(location.hash.slice(1)).get('picks');
+        if (ids) {
+          selection = new Set(items.filter((x) => ids.split(',').includes(x.num)).map((x) => x.num));
+          only = selection.size > 0;
+        }
+      }
+      readLink();
+
+      function feedback(msg) {
+        $('feedback').textContent = msg;
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => { $('feedback').textContent = ''; }, 3000);
+      }
+
+      function saveSelection() {
+        try { localStorage.setItem(SHORTLIST_KEY, JSON.stringify([...selection])); } catch {}
+        if (location.hash) {
+          try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+        }
+      }
+
+      function artwork(source, t) {
+        if (t === 'color') return source;
+        let out = source.replace(/fill="#([0-9a-f]{6})"/gi, (_, hex) => {
+          const upper = hex.toUpperCase();
+          const mapped = t === 'night' ? (nightPalette[upper] || hex) : t === 'ink' ? '000000' : 'ffffff';
+          return `fill="#${mapped}"`;
+        });
+        if (t === 'ink' || t === 'reverse') {
+          out = out.replace(/data-shade="(\d)"/g, (_, idx) => `fill-opacity="${shadeAlpha[idx] || '1'}"`);
+        }
+        return out;
+      }
+
+      function svgClass(a, cls) {
+        return a.replace('<svg ', `<svg class="${cls}" `);
+      }
+
+      function draw(e, m, t) {
+        if (e.variants) {
+          const src = e.variants[t] || e.variants.color;
+          const sc = e.num === 'M03' ? 1.44 : 1.54;
+          if (m === 'size') {
+            const imgs = [16, 32, 48].map((px) =>
+              `<div class="scale-chip" style="width:${px + 8}px;height:${px + 8}px;"><img src="${src}" alt="${e.mt} at ${px}px" style="width:${px}px;height:${px}px;object-fit:contain;transform:scale(${sc});transform-origin:center;"></div>`
+            ).join('');
+            return `<div class="art ${t}"><div class="test">${imgs}</div><span class="scale">16 · 32 · 48 px</span></div>`;
+          }
+          return `<div class="art ${t}"><img class="medal-svg" src="${src}" alt="${e.name} ${e.mt}" style="--medal-scale:${sc}"></div>`;
+        }
+
+        if (e.file) {
+          const paper = paperByBrand[e.name] || '#f6f6f4';
+          return `<div class="art wild" style="--paper:${paper}"><img alt="${e.name} ${e.mt}" src="${e.file}"></div>`;
+        }
+
+        const [s, w, p] = e.art.map((a) => artwork(a, t));
+        let body;
+        if (m === 'symbol') body = svgClass(s, 'big');
+        else if (m === 'wordmark') body = svgClass(w, 'solo');
+        else if (m === 'pair') body = svgClass(p, 'solo');
+        else if (m === 'size') {
+          const sizes = [16, 32, 48].map((px) => s.replace('<svg ', `<svg style="width:${px}px;height:${px}px" `)).join('');
+          body = `<div class="test">${sizes}</div><span class="scale">16 · 32 · 48 px</span>`;
+        } else {
+          body = svgClass(s, 'mark') + w;
+        }
+        return `<div class="art ${t}">${body}</div>`;
+      }
+
+      function card(i) {
+        const e = items[i];
+        const id = e.num;
+        const sel = selection.has(id);
+        const badge = e.name === 'ML Medal'
+          ? '<span class="badge">New</span>'
+          : e.name === 'MLTrials' && e.num === '10'
+            ? '<span class="badge">PK</span>'
+            : '';
+        return `
+          <article class="card">
+            <button type="button" class="open" data-open="${i}" aria-label="Inspect ${e.name} ${e.mt}">
+              ${draw(e, mode, tone)}
+              <div class="cardfoot">
+                <div>
+                  <b>${e.mt}</b>
+                  <small>${e.wt || 'Wildcard'}</small>
+                </div>
+                ${arrowSvg}
+              </div>
+            </button>
+            <div class="labels">
+              <span class="idx">${id}</span>
+              ${badge}
+            </div>
+            <button type="button" class="heart" data-pick="${id}" aria-label="Shortlist ${e.name} ${e.mt}" aria-pressed="${sel}">
+              ${heartSvg}
+            </button>
+          </article>
+        `;
+      }
+
+      function tabs(id, opts, value, fn) {
+        const node = $(id);
+        node.innerHTML = Object.entries(opts).map(([k, v], j) =>
+          `<button type="button" aria-pressed="${k === value}" data-key="${k}">${opts === colors ? `<i class="swatch" style="background:${swatches[j]}"></i>` : ''}${v}</button>`
+        ).join('');
+        node.onclick = (ev) => {
+          const b = ev.target.closest('button');
+          if (!b) return;
+          for (const a of node.children) a.setAttribute('aria-pressed', String(a === b));
+          fn(b.dataset.key);
+        };
+      }
+
+      const spreads = [
+        {
+          brand: 'ML Medal',
+          num: '01',
+          kicker: 'AWARDS & PODIUM KIT',
+          title: 'ML Medal in use',
+          text: 'Gold-and-black medal hardware paired with heavyweight cotton award cards and a foil-stamped presentation folio.',
+          file: './assets/MLMedal-concept.jpg',
+          alt: 'ML Medal award card, gold medal on royal-blue lanyard, and embossed folio',
+          bg: '#1b1d24'
+        },
+        {
+          brand: 'MLTrials',
+          num: '02',
+          kicker: 'LIVE QUALIFIER KIT',
+          title: 'MLTrials in use',
+          text: 'The split flame and slanted wordmark bring race-day energy to qualifier badges, woven lanyards, and track booklets.',
+          file: './assets/MLTrials-concept.jpg',
+          alt: 'MLTrials live qualifier badge on crimson lanyard and dark maroon booklet',
+          bg: '#781938'
+        },
+        {
+          brand: 'FoldRank',
+          num: '03',
+          kicker: 'EVENT APPLICATION',
+          title: 'FoldRank in use',
+          text: 'The folded flag doubles as an F. Use it on a competitor pass, then let the cut in the lettering carry the name in a narrow header.',
+          file: './assets/FoldRank-concept.png',
+          alt: 'FoldRank pennant on a competitor pass and program in race blue',
+          bg: '#122dd4'
+        },
+        {
+          brand: 'HiddenSet',
+          num: '04',
+          kicker: 'OLYMPIAD PACK',
+          title: 'HiddenSet in use',
+          text: 'Sealed evaluation envelopes and deep-plum hardcover handbooks echo the reveal of private test scores.',
+          file: './assets/HiddenSet-concept.jpg',
+          alt: 'HiddenSet finalist pass on sealed envelope beside plum hardcover handbook',
+          bg: '#43219c'
+        },
+        {
+          brand: 'BlindSplit',
+          num: '05',
+          kicker: 'LEADERBOARD REVEAL',
+          title: 'BlindSplit in use',
+          text: 'The diagonal holdout cut bridges evaluation passes and coral-vermilion printed guides.',
+          file: './assets/BlindSplit-concept.jpg',
+          alt: 'BlindSplit evaluation pass and coral-vermilion embossed guide',
+          bg: '#121c44'
+        },
+        {
+          brand: 'MLJudge',
+          num: '06',
+          kicker: 'OFFICIAL STATIONERY',
+          title: 'MLJudge in use',
+          text: 'The hooked-J verdict mark pairs cleanly with official judge credentials and deep-navy competition rulebooks.',
+          file: './assets/MLJudge-concept.jpg',
+          alt: 'MLJudge official judge pass and deep-navy stamped rulebook',
+          bg: '#094fa3'
+        }
+      ];
+
+      function renderSpreads(filterBrand) {
+        const list = filterBrand ? spreads.filter((s) => s.brand === filterBrand) : spreads;
+        $('applications').hidden = list.length === 0;
+        $('spreads').innerHTML = list.map((s) => `
+          <aside class="spread" style="--spread-bg:${s.bg}">
+            <img src="${s.file}" alt="${s.alt}">
+            <div>
+              <span class="rank" style="color:#ffffff">${s.num} &nbsp; / &nbsp; ${s.kicker}</span>
+              <h2>${s.title}</h2>
+              <p>${s.text}</p>
+              <a class="btn" href="${s.file}" download>${downSvg}Download mockup</a>
+            </div>
+          </aside>
+        `).join('');
+      }
+
+      function render() {
+        visible = [];
+        let body = '';
+        const filterBrand = $('brand').value;
+
+        families.forEach((fam, r) => {
+          if (filterBrand && fam.name !== filterBrand) return;
+
+          const row = items
+            .map((it, i) => ({ it, i }))
+            .filter(({ it }) => {
+              if (it.name !== fam.name) return false;
+              if (only && !selection.has(it.num)) return false;
+              if (mode === 'wild') return Boolean(it.file);
+              if (mode === 'both') return true;
+              return !it.file;
+            })
+            .map(({ i }) => i);
+
+          if (!row.length) return;
+          visible.push(...row);
+
+          const conceptsHtml = fam.concepts.map((c) => `
+            <div class="concept-box">
+              <b>${c.title}</b>
+              <p>${c.text}</p>
+            </div>
+          `).join('');
+
+          body += `
+            <section class="family" aria-label="${fam.name}">
+              <div class="tag">
+                <span class="rank">0${r + 1}</span>
+                <h2>${fam.name}</h2>
+                <span class="reason">${fam.tag}</span>
+              </div>
+              <div class="concept-strip">${conceptsHtml}</div>
+              <div class="grid">${row.map(card).join('')}</div>
+            </section>
+          `;
+        });
+
+        if (mode === 'wild' && !filterBrand && visible.length) {
+          body = `<section class="family"><h2>Wildcards</h2><div class="grid">${visible.map(card).join('')}</div></section>`;
+        }
+
+        $('gallery').innerHTML = body || '<div class="empty"><h2>No matching designs</h2><p style="color:var(--muted);margin-top:8px;">Choose a heart to add a design to your shortlist.</p><br><button type="button" class="textlink" id="reset">See all designs</button></div>';
+        $('tones').hidden = mode === 'wild';
+        $('saved').innerHTML = `${heartSvg}Shortlist · ${selection.size}`;
+        $('saved').setAttribute('aria-pressed', String(only));
+        $('copy').hidden = !selection.size;
+        renderSpreads(filterBrand);
+      }
+
+      const dlg = $('detail');
+
+      function saveBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+
+      function refreshDetail() {
+        const e = items[current];
+        const sel = selection.has(e.num);
+        const pickHtml = `<button type="button" class="btn" id="detail-pick" aria-pressed="${sel}">${heartSvg}${sel ? 'Shortlisted' : 'Shortlist'}</button>`;
+        $('show').innerHTML = draw(e, detailMode, detailTone);
+        if (e.variants) {
+          $('desc').innerHTML = `<p><b>${e.mt}</b> · ${e.md}</p><p>${e.wd}</p><p class="kicker">${e.wt}</p>`;
+          const dl = e.variants[detailTone] || e.variants.color;
+          $('files').innerHTML = `<a class="btn primary" href="${dl}" download>${downSvg}Download SVG</a>${pickHtml}`;
+        } else if (e.file) {
+          $('desc').innerHTML = `<p>${e.md}</p>${e.wd ? `<p>${e.wd}</p>` : ''}<p class="kicker">${e.wt || 'Full-color wildcard'}</p>`;
+          $('files').innerHTML = `<a class="btn primary" href="${e.file}" download>${downSvg}Download image</a>${pickHtml}`;
+        } else {
+          $('desc').innerHTML = `<p><b>${e.mt}</b> · ${e.md}</p><p><b>${e.wt}</b> · ${e.wd}</p><p>Lettering based on ${e.font}.</p>`;
+          $('files').innerHTML = `<button type="button" class="btn primary" id="dl-svg">${downSvg}Download SVG</button>${pickHtml}`;
+          const j = ['symbol', 'wordmark', 'pair'].indexOf(detailMode);
+          const id = `${'SWP'[j]}${e.num}-${e.name}`;
+          $('dl-svg').onclick = () => {
+            saveBlob(new Blob([artwork(e.art[j], detailTone)], { type: 'image/svg+xml' }), `${id}-${detailTone}.svg`);
+          };
+        }
+        $('detail-pick').onclick = () => {
+          if (selection.has(e.num)) selection.delete(e.num);
+          else selection.add(e.num);
+          saveSelection();
+          refreshDetail();
+          render();
+        };
+      }
+
+      function inspect() {
+        const e = items[current];
+        const pos = visible.indexOf(current);
+        $('position').textContent = `${pos >= 0 ? pos + 1 : 1} / ${Math.max(1, visible.length)}`;
+        $('prev').disabled = $('next').disabled = visible.length < 2;
+
+        $('detailbody').innerHTML = `
+          <div class="focus" id="show"></div>
+          <div class="info">
+            <div class="kicker">${e.name} &nbsp; / &nbsp; ${e.num}</div>
+            <h2 id="title">${e.mt}</h2>
+            <div id="parts" class="switch" ${e.file || e.variants ? 'hidden' : ''}></div>
+            <div id="styles" class="switch" ${e.file ? 'hidden' : ''}></div>
+            <div id="desc"></div>
+            <div class="files flex" id="files"></div>
+          </div>
+        `;
+
+        if (!e.file && !e.variants) {
+          tabs('parts', { symbol: 'Symbol', wordmark: 'Wordmark', pair: 'Pair' }, detailMode, (v) => {
+            detailMode = v;
+            refreshDetail();
+          });
+        }
+        if (!e.file) {
+          tabs('styles', colors, detailTone, (v) => {
+            detailTone = v;
+            refreshDetail();
+          });
+        }
+
+        refreshDetail();
+        dlg.scrollTop = 0;
+      }
+
+      function step(n) {
+        if (visible.length < 2) return;
+        const pos = visible.indexOf(current);
+        current = visible[(pos + n + visible.length) % visible.length];
+        inspect();
+      }
+
+      $('prev').onclick = () => step(-1);
+      $('next').onclick = () => step(1);
+      $('close').onclick = () => dlg.close();
+      dlg.onkeydown = (ev) => {
+        if (ev.key === 'ArrowLeft') step(-1);
+        if (ev.key === 'ArrowRight') step(1);
+      };
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        dlg.addEventListener('click', (event) => {
+          if (event.target !== dlg) return;
+          const rect = dlg.getBoundingClientRect();
+          const inside = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (!inside) dlg.close();
+        });
+      }
+
+      function setupTabs() {
+        tabs('views', choices, mode, (v) => { mode = v; render(); });
+        tabs('tones', colors, tone, (v) => { tone = v; render(); });
+      }
+
+      function resetAll() {
+        only = false;
+        mode = 'both';
+        $('brand').value = '';
+        setupTabs();
+        render();
+      }
+
+      function legacyCopy(text) {
+        const previousFocus = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          previousFocus?.focus({ preventScroll: true });
+        }
+      }
+
+      $('gallery').onclick = (ev) => {
+        const b = ev.target.closest('button');
+        if (!b) return;
+        if (b.id === 'reset') {
+          resetAll();
+          return;
+        }
+        if (b.dataset.pick) {
+          const id = b.dataset.pick;
+          if (selection.has(id)) selection.delete(id);
+          else selection.add(id);
+          saveSelection();
+          render();
+          $('gallery').querySelector(`[data-pick="${id}"]`)?.focus({ preventScroll: true });
+          return;
+        }
+        if (b.dataset.open !== undefined) {
+          current = Number(b.dataset.open);
+          detailMode = ['symbol', 'wordmark', 'pair'].includes(mode) ? mode : 'pair';
+          detailTone = tone;
+          inspect();
+          dlg.showModal();
+        }
+      };
+
+      $('saved').onclick = () => {
+        only = !only;
+        if (only) {
+          $('brand').value = '';
+          mode = 'both';
+          setupTabs();
+        }
+        render();
+      };
+
+      $('copy').onclick = async () => {
+        const url = new URL(location.href);
+        url.hash = `picks=${[...selection].join(',')}`;
+        try {
+          await navigator.clipboard.writeText(url.href);
+          feedback('Shortlist link copied');
+        } catch {
+          if (legacyCopy(url.href)) feedback('Shortlist link copied');
+          else prompt('Copy this shortlist link', url.href);
+        }
+      };
+
+      window.addEventListener('hashchange', () => {
+        readLink();
+        render();
+      });
+
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') $('theme').value = savedTheme;
+      } catch {}
+
+      $('theme').onchange = () => {
+        const val = $('theme').value;
+        metaScheme.content = val === 'system' ? 'light dark' : val;
+        try {
+          if (val === 'system') localStorage.removeItem(THEME_KEY);
+          else localStorage.setItem(THEME_KEY, val);
+        } catch {}
+      };
+
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === THEME_KEY) {
+          const val = ev.newValue === 'light' || ev.newValue === 'dark' ? ev.newValue : 'system';
+          $('theme').value = val;
+          metaScheme.content = val === 'system' ? 'light dark' : val;
+        }
+      });
+
+      families.forEach((f) => $('brand').add(new Option(f.name, f.name)));
+      $('brand').onchange = render;
+
+      setupTabs();
+      render();
+    })();
+  </script>
+</body>
+</html>
