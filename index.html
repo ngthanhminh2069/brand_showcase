@@ -760,7 +760,7 @@
 
   <div id="feedback" role="status"></div>
 
-  <script src="./assets/studies-data.js?v=20261219-2"></script>
+  <script src="./assets/studies-data.js?v=20261219-5"></script>
   <script>
     (() => {
       const $ = (id) => document.getElementById(id);
@@ -878,6 +878,9 @@
 
       function draw(e, m, t) {
         if (e.variants) {
+          if (m === 'wordmark' && e.wordmark) {
+            return `<div class="art ${t}">${svgClass(artwork(e.wordmark, t), 'solo')}</div>`;
+          }
           const src = e.variants[t] || e.variants.color;
           const sc = e.num === 'M03' ? 1.44 : 1.54;
           if (m === 'size') {
@@ -1105,9 +1108,16 @@
         const pickHtml = `<button type="button" class="btn" id="detail-pick" aria-pressed="${sel}">${heartSvg}${sel ? 'Shortlisted' : 'Shortlist'}</button>`;
         $('show').innerHTML = draw(e, detailMode, detailTone);
         if (e.variants) {
-          $('desc').innerHTML = `<p><b>${e.mt}</b> · ${e.md}</p><p>${e.wd}</p><p class="kicker">${e.wt}</p>`;
-          const dl = e.variants[detailTone] || e.variants.color;
-          $('files').innerHTML = `<a class="btn primary" href="${dl}" download>${downSvg}Download SVG</a>${pickHtml}`;
+          $('desc').innerHTML = `<p><b>${e.mt}</b> · ${e.md}</p><p><b>${e.wt}</b> · ${e.wd}</p>${e.font ? `<p>Lettering based on ${e.font}.</p>` : ''}`;
+          if (e.wordmark && detailMode === 'wordmark') {
+            $('files').innerHTML = `<button type="button" class="btn primary" id="dl-svg">${downSvg}Download SVG</button>${pickHtml}`;
+            $('dl-svg').onclick = () => {
+              saveBlob(new Blob([artwork(e.wordmark, detailTone)], { type: 'image/svg+xml' }), `W${e.num}-MLMedal-${detailTone}.svg`);
+            };
+          } else {
+            const dl = e.variants[detailTone] || e.variants.color;
+            $('files').innerHTML = `<a class="btn primary" href="${dl}" download>${downSvg}Download SVG</a>${pickHtml}`;
+          }
         } else if (e.file) {
           $('desc').innerHTML = `<p>${e.md}</p>${e.wd ? `<p>${e.wd}</p>` : ''}<p class="kicker">${e.wt || 'Full-color wildcard'}</p>`;
           $('files').innerHTML = `<a class="btn primary" href="${e.file}" download>${downSvg}Download image</a>${pickHtml}`;
@@ -1135,12 +1145,14 @@
         $('position').textContent = `${pos >= 0 ? pos + 1 : 1} / ${Math.max(1, visible.length)}`;
         $('prev').disabled = $('next').disabled = visible.length < 2;
 
+        if (e.variants && detailMode === 'symbol') detailMode = 'pair';
+
         $('detailbody').innerHTML = `
           <div class="focus" id="show"></div>
           <div class="info">
             <div class="kicker">${e.name} &nbsp; / &nbsp; ${e.num}</div>
             <h2 id="title">${e.mt}</h2>
-            <div id="parts" class="switch" ${e.file || e.variants ? 'hidden' : ''}></div>
+            <div id="parts" class="switch" ${e.file || (e.variants && !e.wordmark) ? 'hidden' : ''}></div>
             <div id="styles" class="switch" ${e.file ? 'hidden' : ''}></div>
             <div id="desc"></div>
             <div class="files flex" id="files"></div>
@@ -1149,6 +1161,11 @@
 
         if (!e.file && !e.variants) {
           tabs('parts', { symbol: 'Symbol', wordmark: 'Wordmark', pair: 'Pair' }, detailMode, (v) => {
+            detailMode = v;
+            refreshDetail();
+          });
+        } else if (e.variants && e.wordmark) {
+          tabs('parts', { pair: 'Emblem', wordmark: 'Wordmark' }, detailMode === 'wordmark' ? 'wordmark' : 'pair', (v) => {
             detailMode = v;
             refreshDetail();
           });
